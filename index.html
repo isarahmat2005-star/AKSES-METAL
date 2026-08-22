@@ -34,20 +34,14 @@
     padding: 28px;
   }
 
-  .eyebrow {
-    font-size: 11px;
+  /* ===================== BRAND TITLE (persisten, sebelum & sesudah login) ===================== */
+  .brand-title {
+    font-size: 24px;
     font-weight: bold;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #3b82f6;
-    margin: 0 0 4px 0;
-  }
-
-  h1 {
-    font-size: 20px;
-    font-weight: bold;
-    margin: 0 0 20px 0;
-    color: #0f172a;
+    color: #2563eb;
+    letter-spacing: 0.12em;
+    text-align: center;
+    margin: 0 0 22px 0;
   }
 
   label {
@@ -88,15 +82,19 @@
     font-size: 14px;
     font-weight: bold;
     color: #ffffff;
-    background: #1e293b;
+    background: #2563eb;
     border: none;
     border-radius: 0.5rem;
     cursor: pointer;
     box-shadow: 0 1px 2px rgba(0,0,0,0.05);
     transition: background 0.15s, opacity 0.15s;
     margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
-  button:hover:not(:disabled) { background: #0f172a; }
+  button:hover:not(:disabled) { background: #1d4ed8; }
   button:disabled { opacity: 0.5; cursor: default; }
 
   .msg {
@@ -120,41 +118,102 @@
     text-align: center;
   }
 
-  /* ===================== TABS (setelah login) ===================== */
-  .topbar {
+  /* ===================== SPINNER (samain dengan animate-spin di kartu kanan) ===================== */
+  .spin-icon {
+    width: 18px;
+    height: 18px;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+  }
+  .spin-icon .op25 { opacity: 0.25; }
+  .spin-icon .op75 { opacity: 0.75; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hidden { display: none !important; }
+
+  /* ===================== USER PANEL (mirip "Active User Panel" React) ===================== */
+  .user-panel {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #bfdbfe;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
     margin-bottom: 18px;
   }
 
-  .account-email {
-    font-size: 12px;
-    color: #64748b;
-    word-break: break-all;
-    max-width: 250px;
+  .user-panel-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
   }
 
-  .logout-link {
-    font-size: 11px;
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .user-avatar svg { width: 16px; height: 16px; stroke: currentColor; }
+
+  .user-info { min-width: 0; display: flex; flex-direction: column; }
+  .user-info-label {
+    font-size: 9px;
     font-weight: bold;
     color: #94a3b8;
-    background: none;
-    box-shadow: none;
-    width: auto;
-    padding: 4px 0;
-    margin: 0;
-    text-decoration: underline;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1;
   }
-  .logout-link:hover { background: none; color: #ef4444; }
+  .user-info-email {
+    font-size: 12px;
+    font-weight: bold;
+    color: #334155;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
+  .user-panel-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+  .sq-btn {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+    box-shadow: none;
+  }
+  .sq-btn svg { width: 15px; height: 15px; }
+
+  .sq-btn.ghost { background: #f8fafc; color: #64748b; }
+  .sq-btn.ghost:hover:not(:disabled) { background: #e2e8f0; color: #334155; }
+
+  .sq-btn.danger { background: #fef2f2; color: #dc2626; }
+  .sq-btn.danger:hover:not(:disabled) { background: #dc2626; color: #ffffff; }
+
+  /* ===================== TABS ===================== */
   .tabs {
     display: flex;
     gap: 4px;
     background: #f1f5f9;
     padding: 4px;
     border-radius: 0.5rem;
-    margin-bottom: 22px;
+    margin-bottom: 16px;
   }
 
   .tab-btn {
@@ -170,10 +229,30 @@
     border-radius: 0.375rem;
   }
   .tab-btn:hover:not(:disabled) { background: #e2e8f0; color: #1e293b; }
-  .tab-btn.active { background: #ffffff; color: #3b82f6; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+  .tab-btn.active { background: #ffffff; color: #2563eb; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
 
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
+  /* ===================== TAB CONTENT — tinggi tetap, patokan dari tab Password ===================== */
+  .tabs-body {
+    height: 300px;
+    position: relative;
+  }
+
+  .tab-panel {
+    display: none;
+    height: 100%;
+    flex-direction: column;
+  }
+  .tab-panel.active { display: flex; }
+
+  .scroll-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .scroll-list::-webkit-scrollbar { width: 4px; }
+  .scroll-list::-webkit-scrollbar-track { background: transparent; }
+  .scroll-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
 
   /* ===================== TAB: TOOLS ===================== */
   .tool-row {
@@ -203,9 +282,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #1e293b;
+    background: #2563eb;
     border-radius: 0.375rem;
   }
+  .icon-btn:hover:not(:disabled) { background: #1d4ed8; }
   .icon-btn svg { width: 16px; height: 16px; stroke: #fff; }
 
   /* ===================== TAB: DEVICE ===================== */
@@ -213,7 +293,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
+    flex-shrink: 0;
   }
 
   .quota-label {
@@ -228,8 +309,8 @@
     font-family: 'Share Tech', monospace;
     font-size: 13px;
     font-weight: bold;
-    background: rgba(59,130,246,0.1);
-    color: #3b82f6;
+    background: rgba(37,99,235,0.1);
+    color: #2563eb;
     padding: 4px 10px;
     border-radius: 999px;
   }
@@ -264,6 +345,7 @@
   .icon-btn.danger svg { stroke: #dc2626; }
   .icon-btn.danger:hover:not(:disabled) { background: #dc2626; }
   .icon-btn.danger:hover:not(:disabled) svg { stroke: #fff; }
+  .icon-btn.danger .spin-icon { color: #dc2626; }
 
   .empty-state {
     text-align: center;
@@ -271,30 +353,16 @@
     color: #94a3b8;
     font-size: 13px;
   }
-
-  .spinner {
-    width: 14px;
-    height: 14px;
-    border: 2px solid rgba(255,255,255,0.3);
-    border-top-color: #fff;
-    border-radius: 50%;
-    display: inline-block;
-    animation: spin 0.7s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 
   <div class="card">
 
+    <h1 class="brand-title">AKSES METAL</h1>
+
     <!-- ===================== STEP 1: LOGIN ===================== -->
     <div id="loginStep">
-      <p class="eyebrow">Akses</p>
-      <h1>Akses METAL</h1>
-
       <div class="field">
         <label for="loginEmail">Email</label>
         <input type="email" id="loginEmail" placeholder="user@email.com" autocomplete="email" />
@@ -308,54 +376,74 @@
       <button id="loginBtn" onclick="login()">Login</button>
 
       <div class="msg" id="loginMsg"></div>
+      <p class="hint">Password tidak disimpan di browser — login ulang setiap kali membuka halaman ini.</p>
     </div>
 
     <!-- ===================== STEP 2: ISI SETELAH LOGIN ===================== -->
     <div id="mainStep" class="hidden">
-      <div class="topbar">
-        <div>
-          <p class="eyebrow">Akses METAL</p>
-          <p class="account-email" id="accountEmail"></p>
+
+      <!-- ===== USER PANEL ===== -->
+      <div class="user-panel">
+        <div class="user-panel-left">
+          <div class="user-avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="user-info">
+            <span class="user-info-label">Email Aktif</span>
+            <span class="user-info-email" id="accountEmail"></span>
+          </div>
         </div>
-        <button class="logout-link" onclick="doLogout()">Keluar</button>
+        <div class="user-panel-actions">
+          <button class="sq-btn ghost" id="eyeBtn" title="Tampilkan/Sembunyikan Email" onclick="toggleEmailVisibility()">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button class="sq-btn danger" title="Logout" onclick="doLogout()">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
       </div>
 
+      <!-- ===== TABS ===== -->
       <div class="tabs">
         <button class="tab-btn active" data-tab="tools" onclick="switchTab('tools')">Tools</button>
         <button class="tab-btn" data-tab="device" onclick="switchTab('device')">Device</button>
         <button class="tab-btn" data-tab="password" onclick="switchTab('password')">Password</button>
       </div>
 
-      <!-- ===== TAB: TOOLS ===== -->
-      <div class="tab-panel active" id="panel-tools">
-        <div id="toolsList"></div>
+      <div class="tabs-body">
+        <!-- ===== TAB: TOOLS ===== -->
+        <div class="tab-panel active" id="panel-tools">
+          <div class="scroll-list" id="toolsList"></div>
+        </div>
+
+        <!-- ===== TAB: DEVICE ===== -->
+        <div class="tab-panel" id="panel-device">
+          <div class="quota-row">
+            <span class="quota-label">Device Aktif</span>
+            <span class="quota-value" id="deviceQuota">-</span>
+          </div>
+          <div class="scroll-list" id="deviceList"></div>
+        </div>
+
+        <!-- ===== TAB: PASSWORD ===== -->
+        <div class="tab-panel" id="panel-password">
+          <div class="scroll-list">
+            <div class="field">
+              <label for="oldPassword">Password Saat Ini</label>
+              <input type="password" id="oldPassword" placeholder="Password lama" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="newPassword">Password Baru</label>
+              <input type="password" id="newPassword" placeholder="Password baru" autocomplete="off" />
+            </div>
+            <button id="changePasswordBtn" onclick="changePassword()">Ubah Password</button>
+            <div class="msg" id="passwordMsg"></div>
+          </div>
+        </div>
       </div>
 
-      <!-- ===== TAB: DEVICE ===== -->
-      <div class="tab-panel" id="panel-device">
-        <div class="quota-row">
-          <span class="quota-label">Device Aktif</span>
-          <span class="quota-value" id="deviceQuota">-</span>
-        </div>
-        <div id="deviceList"></div>
-      </div>
-
-      <!-- ===== TAB: PASSWORD ===== -->
-      <div class="tab-panel" id="panel-password">
-        <div class="field">
-          <label for="oldPassword">Password Saat Ini</label>
-          <input type="password" id="oldPassword" placeholder="Password lama" autocomplete="off" />
-        </div>
-        <div class="field">
-          <label for="newPassword">Password Baru</label>
-          <input type="password" id="newPassword" placeholder="Password baru" autocomplete="off" />
-        </div>
-        <button id="changePasswordBtn" onclick="changePassword()">Ubah Password</button>
-        <div class="msg" id="passwordMsg"></div>
-      </div>
     </div>
 
-    <p class="hint">Password tidak disimpan di browser — login ulang setiap kali membuka halaman ini.</p>
   </div>
 
 <script>
@@ -375,7 +463,10 @@
 
   let currentEmail = "";
   let currentPassword = "";
+  let showFullEmail = false;
 
+  // --- Spinner SVG, samain dengan animasi "animate-spin" di kartu kanan React ---
+  const svgSpin = '<svg class="spin-icon" viewBox="0 0 24 24" fill="none"><circle class="op25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="op75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
   const svgOpen = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
   const svgTrash = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
 
@@ -386,6 +477,18 @@
   }
   function hideMsg(elId) {
     document.getElementById(elId).className = 'msg';
+  }
+
+  function getMaskedEmail(email) {
+    if (!email) return '';
+    const [name, domain] = email.split('@');
+    if (!domain) return email;
+    return '*'.repeat(name.length) + '@' + domain;
+  }
+
+  function toggleEmailVisibility() {
+    showFullEmail = !showFullEmail;
+    document.getElementById('accountEmail').textContent = showFullEmail ? currentEmail : getMaskedEmail(currentEmail);
   }
 
   // ===================== LOGIN =====================
@@ -401,7 +504,7 @@
 
     const btn = document.getElementById('loginBtn');
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span>';
+    btn.innerHTML = svgSpin + 'Memproses...';
 
     try {
       const res = await fetch(GAS_URL, {
@@ -418,8 +521,9 @@
 
       currentEmail = email;
       currentPassword = password;
+      showFullEmail = false;
 
-      document.getElementById('accountEmail').textContent = currentEmail;
+      document.getElementById('accountEmail').textContent = getMaskedEmail(currentEmail);
       renderTools();
       renderDevices(data);
 
@@ -438,6 +542,7 @@
   function doLogout() {
     currentEmail = "";
     currentPassword = "";
+    showFullEmail = false;
     document.getElementById('loginEmail').value = '';
     document.getElementById('loginPassword').value = '';
     hideMsg('loginMsg');
@@ -525,7 +630,7 @@
     if (!confirm('Hapus device ini? Device tersebut akan otomatis logout.')) return;
 
     btnEl.disabled = true;
-    btnEl.innerHTML = '<span class="spinner" style="border-top-color:#dc2626;"></span>';
+    btnEl.innerHTML = svgSpin;
 
     try {
       const res = await fetch(GAS_URL, {
@@ -570,7 +675,7 @@
 
     const btn = document.getElementById('changePasswordBtn');
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span>';
+    btn.innerHTML = svgSpin + 'Memproses...';
 
     try {
       const res = await fetch(GAS_URL, {
