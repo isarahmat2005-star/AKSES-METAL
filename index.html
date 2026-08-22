@@ -1,440 +1,539 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Device Manager</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Akses METAL</title>
 <style>
-  :root {
-    --bg: #0d1117;
-    --panel: #151b23;
-    --panel-border: #262d38;
-    --text: #e6e9ef;
-    --text-dim: #8b93a1;
-    --accent: #4fd1c5;
-    --accent-dim: #2c7a72;
-    --danger: #ef5b5b;
-    --danger-dim: #4a2323;
-    --mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
-    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  }
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech&display=swap');
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
+  * { box-sizing: border-box; }
   body {
-    background: var(--bg);
-    background-image:
-      radial-gradient(circle at 15% 10%, rgba(79,209,197,0.06), transparent 40%),
-      radial-gradient(circle at 85% 90%, rgba(79,209,197,0.04), transparent 40%);
-    color: var(--text);
-    font-family: var(--sans);
+    margin: 0;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
-    line-height: 1.5;
+    font-family: 'Share Tech', sans-serif;
+    background-color: #f1f5f9;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #1e293b;
   }
 
-  .wrap {
+  .card {
     width: 100%;
-    max-width: 460px;
+    max-width: 440px;
+    margin: 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    padding: 28px;
   }
 
   .eyebrow {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.14em;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .eyebrow::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 8px var(--accent);
+    color: #3b82f6;
+    margin: 0 0 4px 0;
   }
 
   h1 {
-    font-size: 22px;
-    font-weight: 600;
-    margin-bottom: 4px;
-    letter-spacing: -0.01em;
-  }
-
-  .subtitle {
-    color: var(--text-dim);
-    font-size: 14px;
-    margin-bottom: 28px;
-  }
-
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--panel-border);
-    border-radius: 14px;
-    padding: 28px;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0 0 20px 0;
+    color: #0f172a;
   }
 
   label {
     display: block;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 8px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #475569;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
   }
 
-  .field {
-    margin-bottom: 18px;
-  }
+  .field { margin-bottom: 14px; }
 
-  input {
+  input[type="email"],
+  input[type="text"],
+  input[type="password"] {
     width: 100%;
-    background: #0a0e14;
-    border: 1px solid var(--panel-border);
-    border-radius: 8px;
-    padding: 12px 14px;
-    color: var(--text);
-    font-size: 15px;
-    font-family: var(--sans);
-    transition: border-color 0.15s ease;
-  }
-
-  input:focus {
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    text-align: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
     outline: none;
-    border-color: var(--accent);
+    background: #ffffff;
+    color: #1e293b;
+    transition: box-shadow 0.15s, border-color 0.15s;
+    appearance: none;
+    -webkit-appearance: none;
   }
-
-  input#pin {
-    font-family: var(--mono);
-    letter-spacing: 0.3em;
-    font-size: 18px;
-  }
-
-  input::placeholder { color: #454e5c; letter-spacing: normal; }
+  input:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.35); }
+  input:disabled { background: #f1f5f9; color: #94a3b8; }
 
   button {
     width: 100%;
-    border: none;
-    border-radius: 8px;
-    padding: 13px 16px;
+    padding: 11px;
+    font-family: inherit;
     font-size: 14px;
-    font-weight: 600;
-    font-family: var(--sans);
+    font-weight: bold;
+    color: #ffffff;
+    background: #1e293b;
+    border: none;
+    border-radius: 0.5rem;
     cursor: pointer;
-    transition: opacity 0.15s ease, transform 0.05s ease;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    transition: background 0.15s, opacity 0.15s;
+    margin-top: 6px;
   }
+  button:hover:not(:disabled) { background: #0f172a; }
+  button:disabled { opacity: 0.5; cursor: default; }
 
-  button:active { transform: scale(0.99); }
-  button:disabled { opacity: 0.5; cursor: not-allowed; }
-
-  .btn-primary {
-    background: var(--accent);
-    color: #0a1512;
-  }
-  .btn-primary:hover:not(:disabled) { opacity: 0.9; }
-
-  .btn-ghost {
-    background: transparent;
-    border: 1px solid var(--panel-border);
-    color: var(--text-dim);
-    margin-top: 10px;
-  }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-
-  .error-msg {
-    background: var(--danger-dim);
-    color: #ffb4b4;
-    border-radius: 8px;
-    padding: 10px 14px;
+  .msg {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 0.5rem;
     font-size: 13px;
-    margin-bottom: 16px;
+    font-weight: bold;
+    border: 1px solid transparent;
     display: none;
   }
-  .error-msg.show { display: block; }
+  .msg.show { display: block; }
+  .msg.success { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+  .msg.error { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
 
-  /* --- Status header (setelah login) --- */
-  .status-row {
+  .hint {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 18px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  /* ===================== TABS (setelah login) ===================== */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+
+  .account-email {
+    font-size: 12px;
+    color: #64748b;
+    word-break: break-all;
+    max-width: 250px;
+  }
+
+  .logout-link {
+    font-size: 11px;
+    font-weight: bold;
+    color: #94a3b8;
+    background: none;
+    box-shadow: none;
+    width: auto;
+    padding: 4px 0;
+    margin: 0;
+    text-decoration: underline;
+  }
+  .logout-link:hover { background: none; color: #ef4444; }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 0.5rem;
+    margin-bottom: 22px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    background: transparent;
+    color: #64748b;
+    box-shadow: none;
+    margin: 0;
+    padding: 8px 6px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    border-radius: 0.375rem;
+  }
+  .tab-btn:hover:not(:disabled) { background: #e2e8f0; color: #1e293b; }
+  .tab-btn.active { background: #ffffff; color: #3b82f6; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ===================== TAB: TOOLS ===================== */
+  .tool-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    margin-bottom: 10px;
+    background: #f8fafc;
+  }
+
+  .tool-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: #0f172a;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1e293b;
+    border-radius: 0.375rem;
+  }
+  .icon-btn svg { width: 16px; height: 16px; stroke: #fff; }
+
+  /* ===================== TAB: DEVICE ===================== */
+  .quota-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 22px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--panel-border);
+    margin-bottom: 16px;
   }
 
-  .status-row .email {
-    font-size: 13px;
-    color: var(--text-dim);
-    font-family: var(--mono);
-    word-break: break-all;
+  .quota-label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #475569;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
   }
 
-  .quota {
-    font-family: var(--mono);
+  .quota-value {
+    font-family: 'Share Tech', monospace;
     font-size: 13px;
-    background: rgba(79,209,197,0.1);
-    color: var(--accent);
+    font-weight: bold;
+    background: rgba(59,130,246,0.1);
+    color: #3b82f6;
     padding: 4px 10px;
     border-radius: 999px;
-    white-space: nowrap;
-    margin-left: 12px;
   }
 
-  .section-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 12px;
-  }
-
-  .device-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-
-  .device-item {
-    background: #0a0e14;
-    border: 1px solid var(--panel-border);
-    border-radius: 10px;
-    padding: 14px 16px;
+  .device-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    margin-bottom: 10px;
+    background: #f8fafc;
   }
 
   .device-info { min-width: 0; }
 
   .device-label {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 3px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #0f172a;
+    margin-bottom: 2px;
   }
 
   .device-meta {
-    font-size: 12px;
-    color: var(--text-dim);
-    font-family: var(--mono);
+    font-size: 11px;
+    color: #94a3b8;
   }
 
-  .btn-delete {
-    background: transparent;
-    border: 1px solid var(--danger);
-    color: var(--danger);
-    padding: 8px 12px;
-    font-size: 12px;
-    width: auto;
-    flex-shrink: 0;
-  }
-  .btn-delete:hover:not(:disabled) { background: var(--danger); color: #fff; opacity: 1; }
+  .icon-btn.danger { background: #fef2f2; border: 1px solid #fecaca; }
+  .icon-btn.danger svg { stroke: #dc2626; }
+  .icon-btn.danger:hover:not(:disabled) { background: #dc2626; }
+  .icon-btn.danger:hover:not(:disabled) svg { stroke: #fff; }
 
   .empty-state {
     text-align: center;
-    padding: 30px 10px;
-    color: var(--text-dim);
+    padding: 26px 10px;
+    color: #94a3b8;
     font-size: 13px;
   }
 
   .spinner {
-    width: 16px;
-    height: 16px;
-    border: 2px solid rgba(255,255,255,0.2);
-    border-top-color: currentColor;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
     border-radius: 50%;
-    animation: spin 0.7s linear infinite;
     display: inline-block;
-    vertical-align: -3px;
-    margin-right: 8px;
+    animation: spin 0.7s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .hidden { display: none !important; }
-
-  footer {
-    text-align: center;
-    font-size: 12px;
-    color: #454e5c;
-    margin-top: 20px;
-    font-family: var(--mono);
-  }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <div class="eyebrow">Device Manager</div>
-  <h1>Kelola Device Aktif</h1>
-  <p class="subtitle">Cek dan hapus sesi device yang terdaftar di akunmu.</p>
+  <div class="card">
 
-  <div class="panel">
-
-    <!-- === STEP 1: LOGIN (EMAIL + PIN) === -->
+    <!-- ===================== STEP 1: LOGIN ===================== -->
     <div id="loginStep">
-      <div id="loginError" class="error-msg"></div>
+      <p class="eyebrow">Akses</p>
+      <h1>Akses METAL</h1>
+
       <div class="field">
-        <label for="email">Email</label>
-        <input type="email" id="email" placeholder="nama@email.com" autocomplete="email">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="user@email.com" autocomplete="email" />
       </div>
+
       <div class="field">
-        <label for="pin">PIN (6 digit)</label>
-        <input type="password" id="pin" placeholder="••••••" inputmode="numeric" maxlength="6" autocomplete="off">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Password" autocomplete="off" />
       </div>
-      <button class="btn-primary" id="checkBtn" onclick="checkAccount()">
-        Cek Device
-      </button>
+
+      <button id="loginBtn" onclick="login()">Login</button>
+
+      <div class="msg" id="loginMsg"></div>
     </div>
 
-    <!-- === STEP 2: DEVICE LIST (setelah login berhasil) === -->
-    <div id="deviceStep" class="hidden">
-      <div class="status-row">
-        <span class="email" id="statusEmail"></span>
-        <span class="quota" id="statusQuota"></span>
+    <!-- ===================== STEP 2: ISI SETELAH LOGIN ===================== -->
+    <div id="mainStep" class="hidden">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Akses METAL</p>
+          <p class="account-email" id="accountEmail"></p>
+        </div>
+        <button class="logout-link" onclick="doLogout()">Keluar</button>
       </div>
 
-      <div class="section-label">Device Terdaftar</div>
-      <ul class="device-list" id="deviceList"></ul>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tools" onclick="switchTab('tools')">Tools</button>
+        <button class="tab-btn" data-tab="device" onclick="switchTab('device')">Device</button>
+        <button class="tab-btn" data-tab="password" onclick="switchTab('password')">Password</button>
+      </div>
 
-      <button class="btn-primary" id="toolsBtn" onclick="openToolsTab()">
-        Buka Tools
-      </button>
-      <button class="btn-ghost" onclick="resetToLogin()">
-        Cek Akun Lain
-      </button>
+      <!-- ===== TAB: TOOLS ===== -->
+      <div class="tab-panel active" id="panel-tools">
+        <div id="toolsList"></div>
+      </div>
+
+      <!-- ===== TAB: DEVICE ===== -->
+      <div class="tab-panel" id="panel-device">
+        <div class="quota-row">
+          <span class="quota-label">Device Aktif</span>
+          <span class="quota-value" id="deviceQuota">-</span>
+        </div>
+        <div id="deviceList"></div>
+      </div>
+
+      <!-- ===== TAB: PASSWORD ===== -->
+      <div class="tab-panel" id="panel-password">
+        <div class="field">
+          <label for="oldPassword">Password Saat Ini</label>
+          <input type="password" id="oldPassword" placeholder="Password lama" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="newPassword">Password Baru</label>
+          <input type="password" id="newPassword" placeholder="Password baru" autocomplete="off" />
+        </div>
+        <button id="changePasswordBtn" onclick="changePassword()">Ubah Password</button>
+        <div class="msg" id="passwordMsg"></div>
+      </div>
     </div>
 
+    <p class="hint">Password tidak disimpan di browser — login ulang setiap kali membuka halaman ini.</p>
   </div>
-
-  <footer>secured with pin verification</footer>
-</div>
 
 <script>
   // =====================================================================
-  // KONFIGURASI — WAJIB DIISI SEBELUM DIPAKAI
+  // KONFIGURASI — WAJIB DIISI
   // =====================================================================
-  const GAS_URL = "https://script.google.com/macros/s/AKfycbxXFERsHCf2T7yzNMRk3NdbS_QFa7qIHHwCPROlR1k9q8J5YPeqFfKKMZkrFbxZiMRv/exec"; // <-- ganti dengan URL deploy Web App GAS kamu
-  const TOOLS_URL = "https://share.gemini.google/z52Rd7ygZdu0";      // <-- ganti dengan URL tab "Tools" yang mau dibuka
+  const GAS_URL = "PASTE_URL_WEB_APP_GAS_DISINI"; // URL deploy Web App GAS (Code.gs)
+
+  // >>> DAFTAR TOOLS — TAMBAHKAN TOOLS BARU DI SINI <<<
+  // Format: { name: "Nama Tampil", url: "URL yang dibuka di tab baru" }
+  const TOOLS_LIST = [
+    { name: "METAL", url: "PASTE_URL_TOOLS_1_DISINI" },
+    // { name: "NAMA_TOOLS_BARU", url: "PASTE_URL_DISINI" },
+  ];
   // =====================================================================
 
   let currentEmail = "";
-  let currentPin = "";
+  let currentPassword = "";
 
-  function showError(msg) {
-    const el = document.getElementById('loginError');
-    el.textContent = msg;
-    el.classList.add('show');
+  const svgOpen = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+  const svgTrash = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+
+  function showMsg(elId, text, type) {
+    const box = document.getElementById(elId);
+    box.textContent = text;
+    box.className = 'msg show ' + type;
+  }
+  function hideMsg(elId) {
+    document.getElementById(elId).className = 'msg';
   }
 
-  function hideError() {
-    document.getElementById('loginError').classList.remove('show');
+  // ===================== LOGIN =====================
+  async function login() {
+    hideMsg('loginMsg');
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    if (!email || !password) {
+      showMsg('loginMsg', 'Email dan Password wajib diisi.', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>';
+
+    try {
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'check_devices', email, password })
+      });
+      const data = await res.json();
+
+      if (!data.success) {
+        showMsg('loginMsg', data.message || 'Login gagal.', 'error');
+        return;
+      }
+
+      currentEmail = email;
+      currentPassword = password;
+
+      document.getElementById('accountEmail').textContent = currentEmail;
+      renderTools();
+      renderDevices(data);
+
+      document.getElementById('loginStep').classList.add('hidden');
+      document.getElementById('mainStep').classList.remove('hidden');
+
+    } catch (err) {
+      showMsg('loginMsg', 'Tidak bisa terhubung ke server.', 'error');
+      console.error(err);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Login';
+    }
   }
 
+  function doLogout() {
+    currentEmail = "";
+    currentPassword = "";
+    document.getElementById('loginEmail').value = '';
+    document.getElementById('loginPassword').value = '';
+    hideMsg('loginMsg');
+    document.getElementById('mainStep').classList.add('hidden');
+    document.getElementById('loginStep').classList.remove('hidden');
+    switchTab('tools');
+  }
+
+  // ===================== TABS =====================
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + tab).classList.add('active');
+  }
+
+  // ===================== TAB: TOOLS =====================
+  function renderTools() {
+    const wrap = document.getElementById('toolsList');
+    wrap.innerHTML = '';
+
+    if (TOOLS_LIST.length === 0) {
+      wrap.innerHTML = '<div class="empty-state">Belum ada tools terdaftar.</div>';
+      return;
+    }
+
+    TOOLS_LIST.forEach(function (tool) {
+      const row = document.createElement('div');
+      row.className = 'tool-row';
+      row.innerHTML = `
+        <span class="tool-name">${escapeHtml(tool.name)}</span>
+        <button class="icon-btn" title="Buka ${escapeHtml(tool.name)} di tab baru" onclick="window.open('${escapeAttr(tool.url)}', '_blank')">
+          ${svgOpen}
+        </button>
+      `;
+      wrap.appendChild(row);
+    });
+  }
+
+  // ===================== TAB: DEVICE =====================
   function formatDate(ms) {
     if (!ms) return 'Belum tercatat';
     const d = new Date(ms);
     return d.toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   }
 
-  async function checkAccount() {
-    hideError();
-    const email = document.getElementById('email').value.trim();
-    const pin = document.getElementById('pin').value.trim();
-
-    if (!email || !pin) {
-      showError('Email dan PIN wajib diisi.');
-      return;
-    }
-    if (!/^\d{6}$/.test(pin)) {
-      showError('PIN harus 6 digit angka.');
-      return;
-    }
-
-    const btn = document.getElementById('checkBtn');
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span>Memeriksa...';
-
-    try {
-      const res = await fetch(GAS_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'check_devices', email, pin })
-      });
-      const data = await res.json();
-
-      if (!data.success) {
-        showError(data.message || 'Gagal memeriksa akun.');
-        return;
-      }
-
-      currentEmail = email;
-      currentPin = pin;
-      renderDevices(data);
-      document.getElementById('loginStep').classList.add('hidden');
-      document.getElementById('deviceStep').classList.remove('hidden');
-
-    } catch (err) {
-      showError('Tidak bisa terhubung ke server. Coba lagi.');
-      console.error(err);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Cek Device';
-    }
-  }
-
   function renderDevices(data) {
-    document.getElementById('statusEmail').textContent = currentEmail;
-
-    const maxLabel = data.maxDevice === 'unlimited' ? 'Unlimited' : `${data.devices.length} / ${data.maxDevice}`;
-    document.getElementById('statusQuota').textContent = maxLabel;
+    const maxLabel = data.maxDevice === 'unlimited' ? `${data.devices.length} / Unlimited` : `${data.devices.length} / ${data.maxDevice}`;
+    document.getElementById('deviceQuota').textContent = maxLabel;
 
     const list = document.getElementById('deviceList');
     list.innerHTML = '';
 
     if (data.devices.length === 0) {
-      list.innerHTML = '<li class="empty-state">Belum ada device terdaftar.</li>';
+      list.innerHTML = '<div class="empty-state">Belum ada device terdaftar.</div>';
       return;
     }
 
     data.devices.forEach(function (d) {
-      const li = document.createElement('li');
-      li.className = 'device-item';
-      li.innerHTML = `
+      const row = document.createElement('div');
+      row.className = 'device-row';
+      row.innerHTML = `
         <div class="device-info">
           <div class="device-label">${escapeHtml(d.label)}</div>
           <div class="device-meta">${formatDate(d.lastActive)}</div>
         </div>
-        <button class="btn-delete" onclick="removeDevice('${escapeAttr(d.deviceId)}', this)">Hapus</button>
+        <button class="icon-btn danger" title="Hapus device ini" onclick="removeDevice('${escapeAttr(d.deviceId)}', this)">
+          ${svgTrash}
+        </button>
       `;
-      list.appendChild(li);
+      list.appendChild(row);
     });
+  }
+
+  async function refreshDevices() {
+    const res = await fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'check_devices', email: currentEmail, password: currentPassword })
+    });
+    const data = await res.json();
+    if (data.success) renderDevices(data);
   }
 
   async function removeDevice(deviceId, btnEl) {
     if (!confirm('Hapus device ini? Device tersebut akan otomatis logout.')) return;
 
     btnEl.disabled = true;
-    btnEl.innerHTML = '<span class="spinner"></span>';
+    btnEl.innerHTML = '<span class="spinner" style="border-top-color:#dc2626;"></span>';
 
     try {
       const res = await fetch(GAS_URL, {
         method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           action: 'remove_device',
           email: currentEmail,
-          pin: currentPin,
+          password: currentPassword,
           targetDeviceId: deviceId
         })
       });
@@ -443,58 +542,82 @@
       if (!data.success) {
         alert(data.message || 'Gagal menghapus device.');
         btnEl.disabled = false;
-        btnEl.textContent = 'Hapus';
+        btnEl.innerHTML = svgTrash;
         return;
       }
 
-      // Refresh daftar setelah berhasil hapus
-      const refreshRes = await fetch(GAS_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'check_devices', email: currentEmail, pin: currentPin })
-      });
-      const refreshData = await refreshRes.json();
-      if (refreshData.success) {
-        renderDevices(refreshData);
-      }
+      await refreshDevices();
 
     } catch (err) {
-      alert('Tidak bisa terhubung ke server. Coba lagi.');
+      alert('Tidak bisa terhubung ke server.');
       console.error(err);
       btnEl.disabled = false;
-      btnEl.textContent = 'Hapus';
+      btnEl.innerHTML = svgTrash;
     }
   }
 
-  function openToolsTab() {
-    window.open(TOOLS_URL, '_blank');
+  // ===================== TAB: PASSWORD =====================
+  async function changePassword() {
+    hideMsg('passwordMsg');
+    const oldPassword = document.getElementById('oldPassword').value;
+    const newPassword = document.getElementById('newPassword').value;
+
+    if (!oldPassword || !newPassword) {
+      showMsg('passwordMsg', 'Kedua kolom wajib diisi.', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('changePasswordBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>';
+
+    try {
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'change_password',
+          email: currentEmail,
+          oldPassword,
+          newPassword
+        })
+      });
+      const data = await res.json();
+
+      if (!data.success) {
+        showMsg('passwordMsg', data.message || 'Gagal mengubah password.', 'error');
+        return;
+      }
+
+      currentPassword = newPassword; // sync supaya tab Device tetap bisa dipakai tanpa login ulang
+      document.getElementById('oldPassword').value = '';
+      document.getElementById('newPassword').value = '';
+      showMsg('passwordMsg', 'Password berhasil diubah.', 'success');
+
+    } catch (err) {
+      showMsg('passwordMsg', 'Tidak bisa terhubung ke server.', 'error');
+      console.error(err);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Ubah Password';
+    }
   }
 
-  function resetToLogin() {
-    document.getElementById('email').value = '';
-    document.getElementById('pin').value = '';
-    currentEmail = '';
-    currentPin = '';
-    hideError();
-    document.getElementById('deviceStep').classList.add('hidden');
-    document.getElementById('loginStep').classList.remove('hidden');
-  }
-
+  // ===================== UTIL =====================
   function escapeHtml(str) {
     const div = document.createElement('div');
     div.textContent = str;
     return div.innerHTML;
   }
-
   function escapeAttr(str) {
     return String(str).replace(/'/g, "\\'");
   }
 
-  // Enter key submit
-  document.getElementById('pin').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') checkAccount();
+  document.getElementById('loginPassword').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') login();
   });
-  document.getElementById('email').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') document.getElementById('pin').focus();
+  document.getElementById('loginEmail').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') document.getElementById('loginPassword').focus();
   });
 </script>
 
