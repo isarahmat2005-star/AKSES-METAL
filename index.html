@@ -502,8 +502,7 @@
     const btn = document.getElementById('loginBtn');
     btn.disabled = true;
     // Animasi titik jalan untuk proses login
-    btn.innerHTML = 'MEMPROSES<span class="dot-anim" style="display:inline-block; width:12px; text-align:left;"></span>';
-
+    btn.innerHTML = '<span>MEMPROSES<span class="dot-anim" style="display:inline-block; width:12px; text-align:left;"></span></span>';
     try {
       const res = await fetch(GAS_URL, {
         method: 'POST',
@@ -674,7 +673,7 @@
     const btn = document.getElementById('changePasswordBtn');
     btn.disabled = true;
     // Animasi titik jalan untuk proses ubah password
-    btn.innerHTML = 'MEMPROSES<span class="dot-anim" style="display:inline-block; width:12px; text-align:left;"></span>';
+    btn.innerHTML = '<span>MEMPROSES<span class="dot-anim" style="display:inline-block; width:12px; text-align:left;"></span></span>';
 
     try {
       const res = await fetch(GAS_URL, {
